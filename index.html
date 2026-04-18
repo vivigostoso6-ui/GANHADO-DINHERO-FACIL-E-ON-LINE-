@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma de Cursos</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f8;
+    color:#111;
+}
+
+.top-alert{
+    background:red;
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-weight:bold;
+}
+
+header{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+.btn{
+    background:#111;
+    color:white;
+    padding:12px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px;
+}
+
+.btn.green{
+    background:#00ff88;
+    color:#000;
+}
+
+.hero{
+    background:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.section{
+    padding:40px;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    width:260px;
+    margin:10px auto;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px #ddd;
+}
+
+.box{
+    background:#ffe6e6;
+    border:2px solid red;
+    padding:20px;
+    margin:20px auto;
+    max-width:600px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.panel{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:-700px;
+    background:white;
+    box-shadow:0 -3px 15px rgba(0,0,0,0.2);
+    padding:20px;
+    transition:0.3s;
+    text-align:center;
+    z-index:9999;
+}
+
+.panel.active{
+    bottom:0;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+.copy{
+    background:#00ff88;
+    padding:10px;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:bold;
+    display:inline-block;
+    margin-top:10px;
+}
+
+/* 🔒 PRIVADO */
+#areaPrivada{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:white;
+    z-index:99999;
+    padding:20px;
+    text-align:center;
+    overflow:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔒 PRIVADO -->
+<div id="areaPrivada">
+
+<h1>🔒 ÁREA PRIVADA</h1>
+
+<p>Conteúdo exclusivo liberado após pagamento ou admin.</p>
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+
+<h3>LINK EXCLUSIVO (EDITÁVEL POR VOCÊ)</h3>
+
+<input id="linkPrivado"
+style="width:100%;padding:15px;font-size:18px;"
+value="https://seusite.com/curso-premium.html">
+
+<br><br>
+
+<button class="btn" onclick="fecharPrivado()">Fechar</button>
+
+</div>
+
+<div class="top-alert">
+⚠️ ÚLTIMAS VAGAS — ACESSO IMEDIATO
+</div>
+
+<header>
+<h3>Curso Online Pro</h3>
+
+<div>
+<button class="btn" onclick="ativarAdmin()">Admin</button>
+<button class="btn green" onclick="abrirAfiliado()">Afiliado</button>
+<button class="btn green" onclick="abrirPagamento()">Comprar</button>
+<button class="btn green" onclick="abrirPrivado()">🔒 Privado</button>
+</div>
+</header>
+
+<div class="hero">
+<h1>Aprenda a ganhar dinheiro online do zero</h1>
+<p>Simples e direto</p>
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+</div>
+
+<div class="section">
+<div class="card">
+<h2>R$27,90</h2>
+
+<button class="btn green" onclick="simularCompra(); abrirPagamento();">
+Comprar agora
+</button>
+
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4">
+</div>
+</div>
+
+<div class="box">
+⚠️ Oferta acaba em breve — depois volta para R$97
+</div>
+
+<!-- PAGAMENTO -->
+<div class="panel" id="pagamento">
+
+<h2>Pagamento</h2>
+
+<p>PIX:</p>
+<input id="pix" value="seu-pix@email.com">
+
+<p>Cartão:</p>
+<input id="cartao" value="https://link-cartao.com">
+
+<p>Boleto:</p>
+<input id="boleto" value="https://link-boleto.com">
+
+<p>PayPal:</p>
+<input id="paypal" value="https://paypal.me/seu-link">
+
+<br>
+
+<button class="btn green" onclick="abrirPix()">PIX</button>
+<button class="btn" onclick="abrirCartao()">Cartão</button>
+<button class="btn" onclick="abrirBoleto()">Boleto</button>
+<button class="btn" onclick="abrirPaypal()">PayPal</button>
+
+<br><br>
+
+<button class="btn" onclick="fecharTudo()">Fechar</button>
+
+</div>
+
+<!-- AFILIADO -->
+<div class="panel" id="afiliado">
+
+<h2>Conta do Afiliado</h2>
+
+<input id="emailA" placeholder="Email">
+<input id="senhaA" type="password" placeholder="Senha">
+
+<button class="btn" onclick="criarConta()">Criar conta</button>
+<button class="btn" onclick="loginConta()">Entrar</button>
+
+<hr>
+
+<p><b>Saldo:</b> R$ <span id="saldo">0.00</span></p>
+<p>Status: <span id="status">Sem login</span></p>
+
+<hr>
+
+<p>Seu link:</p>
+<input value="https://seusite.com/?ref=SEU_ID">
+
+<div class="copy">Copiar link</div>
+
+<br><br>
+
+<button class="btn green" onclick="pagarSemana()">Receber comissão</button>
+<button class="btn" onclick="fecharTudo()">Fechar</button>
+
+</div>
+
+<script>
+
+let totalCompras = parseInt(localStorage.getItem("totalCompras") || 0);
+
+/* 🔒 PRIVADO CORRIGIDO */
+function abrirPrivado(){
+
+    let pagou = totalCompras > 0;
+    let admin = localStorage.getItem("admin") === "true";
+
+    if(pagou || admin){
+        document.getElementById("areaPrivada").style.display = "block";
+    } else {
+        alert("❌ Bloqueado — necessário pagamento ou admin");
+    }
+}
+
+function fecharPrivado(){
+    document.getElementById("areaPrivada").style.display = "none";
+}
+
+/* COMPRA */
+function simularCompra(){
+    totalCompras++;
+    localStorage.setItem("totalCompras", totalCompras);
+}
+
+/* ADMIN */
+function ativarAdmin(){
+    let senha = prompt("Senha admin:");
+    if(senha === "DAVIDLUCCA"){
+        localStorage.setItem("admin","true");
+        alert("Admin liberado ✔");
+    } else {
+        alert("Errado");
+    }
+}
+
+/* PAINÉIS */
+function abrirPagamento(){
+    fecharTudo();
+    document.getElementById("pagamento").classList.add("active");
+}
+
+function abrirAfiliado(){
+    fecharTudo();
+    document.getElementById("afiliado").classList.add("active");
+}
+
+function fecharTudo(){
+    document.getElementById("pagamento").classList.remove("active");
+    document.getElementById("afiliado").classList.remove("active");
+}
+
+/* LINKS */
+function abrirPix(){ window.open(document.getElementById("pix").value); }
+function abrirCartao(){ window.open(document.getElementById("cartao").value); }
+function abrirBoleto(){ window.open(document.getElementById("boleto").value); }
+function abrirPaypal(){ window.open(document.getElementById("paypal").value); }
+
+</script>
+
+</body>
